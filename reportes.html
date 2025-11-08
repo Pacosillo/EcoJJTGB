@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar Problemas - EcoJJTG-B</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Decorative leaves -->
+    <div class="leaf" style="left: 10%; animation-delay: 0s;">🍃</div>
+    <div class="leaf" style="left: 30%; animation-delay: 3s;">🌿</div>
+    <div class="leaf" style="left: 50%; animation-delay: 6s;">🍃</div>
+    <div class="leaf" style="left: 70%; animation-delay: 2s;">🌿</div>
+    <div class="leaf" style="left: 90%; animation-delay: 4s;">🍃</div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo"><img src="logom.jpg"></div>
+            <div>
+                <h1>EcoJJTG-B</h1>
+                <p>Promovemos la Cultura de Paz con la Madre Tierra</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><button onclick="window.location.href='index.html'">🏠 Inicio</button></li>
+            <li><button onclick="window.location.href='index.html#areas'">📚 Áreas</button></li>
+            <li><button onclick="window.location.href='calculadoras.html'">🧮 Calculadoras</button></li>
+            <li><button onclick="window.location.href='quiz.html'">🎮 Quiz</button></li>
+            <li><button class="active">📝 Reportes</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="area-content">
+            <h2>📝 Reportar Problemas Ambientales</h2>
+            <p>Tu ayuda es importante para identificar y solucionar problemas ambientales en nuestra unidad educativa. Reporta cualquier situación que afecte el cuidado de nuestra Madre Tierra.</p>
+            
+            <div class="report-form">
+                <form id="formulario-reporte">
+                    <div class="form-group">
+                        <label for="tipo-problema">Tipo de problema:</label>
+                        <select id="tipo-problema" required>
+                            <option value="">Selecciona el tipo de problema</option>
+                            <option value="basura">Acumulación de basura</option>
+                            <option value="agua">Derroche o contaminación de agua</option>
+                            <option value="energia">Derroche de energía</option>
+                            <option value="areas-verdes">Daño a áreas verdes</option>
+                            <option value="contaminacion">Contaminación del aire</option>
+                            <option value="reciclaje">Falta de reciclaje</option>
+                            <option value="otro">Otro problema ambiental</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ubicacion">Ubicación del problema:</label>
+                        <select id="ubicacion" required>
+                            <option value="">Selecciona la ubicación</option>
+                            <option value="aulas">Aulas</option>
+                            <option value="patio">Patio</option>
+                            <option value="cancha">Cancha deportiva</option>
+                            <option value="biblioteca">Biblioteca</option>
+                            <option value="laboratorios">Laboratorios</option>
+                            <option value="baños">Baños</option>
+                            <option value="entrada">Entrada principal</option>
+                            <option value="otra">Otra ubicación</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción detallada del problema:</label>
+                        <textarea id="descripcion" placeholder="Describe el problema ambiental que has observado..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gravedad">Gravedad del problema:</label>
+                        <select id="gravedad" required>
+                            <option value="">Selecciona la gravedad</option>
+                            <option value="leve">Leve (poco impacto)</option>
+                            <option value="moderado">Moderado (impacto medio)</option>
+                            <option value="grave">Grave (alto impacto)</option>
+                            <option value="urgente">Urgente (necesita atención inmediata)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha">Fecha en que observaste el problema:</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hora">Hora aproximada:</label>
+                        <input type="time" id="hora" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombre">Tu nombre (opcional):</label>
+                        <input type="text" id="nombre" placeholder="Puedes permanecer anónimo si prefieres">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="curso">Tu curso (opcional):</label>
+                        <input type="text" id="curso" placeholder="Ej: 5° de Secundaria">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contacto">Contacto (opcional):</label>
+                        <input type="text" id="contacto" placeholder="Email o teléfono para seguimiento">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Enviar Reporte</button>
+                </form>
+
+                <div id="mensaje-exito" class="form-success">
+                    <h3>✅ Reporte Enviado Exitosamente</h3>
+                    <p>Gracias por tu contribución al cuidado de nuestra Madre Tierra. Tu reporte ha sido registrado y será revisado por el comité ambiental.</p>
+                    <p>Juntos hacemos la diferencia 🌍</p>
+                    <button onclick="nuevoReporte()">Enviar Otro Reporte</button>
+                </div>
+            </div>
+
+            <div class="trimestre" style="margin-top: 40px;">
+                <h3>📊 Reportes Recientes (Ejemplos)</h3>
+                <p>Estos son algunos ejemplos de reportes que han ayudado a mejorar nuestro colegio:</p>
+                <ul>
+                    <li><strong>Basura en el patio:</strong> Se implementaron más contenedores de reciclaje</li>
+                    <li><strong>Fugas de agua en baños:</strong> Se repararon 3 grifos que goteaban</li>
+                    <li><strong>Luces encendidas en aulas vacías:</strong> Se colocaron carteles de concienciación</li>
+                    <li><strong>Árboles dañados:</strong> Se creó un comité de cuidado de áreas verdes</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 EcoJJTG-B - Unidad Educativa "Juan José Torrez Gonzales B"</p>
+        <p>5° de Secundaria - Informática</p>
+    </footer>
+
+    <script>
+        document.getElementById('formulario-reporte').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener valores del formulario
+            const tipoProblema = document.getElementById('tipo-problema').value;
+            const ubicacion = document.getElementById('ubicacion').value;
+            const descripcion = document.getElementById('descripcion').value;
+            const gravedad = document.getElementById('gravedad').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+            const nombre = document.getElementById('nombre').value || 'Anónimo';
+            const curso = document.getElementById('curso').value || 'No especificado';
+            const contacto = document.getElementById('contacto').value || 'No proporcionado';
+            
+            // Aquí normalmente enviaríamos los datos a un servidor
+            // Por ahora solo mostramos el mensaje de éxito
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('formulario-reporte').style.display = 'none';
+            document.getElementById('mensaje-exito').style.display = 'block';
+            
+            // Podríamos guardar en localStorage para demostración
+            const reporte = {
+                tipoProblema,
+                ubicacion,
+                descripcion,
+                gravedad,
+                fecha,
+                hora,
+                nombre,
+                curso,
+                contacto,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Guardar en localStorage (solo para demostración)
+            let reportes = JSON.parse(localStorage.getItem('reportesAmbientales') || '[]');
+            reportes.push(reporte);
+            localStorage.setItem('reportesAmbientales', JSON.stringify(reportes));
+            
+            console.log('Reporte guardado:', reporte);
+        });
+
+        function nuevoReporte() {
+            // Resetear formulario
+            document.getElementById('formulario-reporte').reset();
+            document.getElementById('formulario-reporte').style.display = 'block';
+            document.getElementById('mensaje-exito').style.display = 'none';
+        }
+
+        // Establecer fecha actual por defecto
+        document.getElementById('fecha').valueAsDate = new Date();
+        document.getElementById('hora').value = new Date().toTimeString().substring(0, 5);
+    </script>
+</body>
+</html>

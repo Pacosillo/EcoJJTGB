@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Ecológicos - EcoJJTG-B</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Decorative leaves -->
+    <div class="leaf" style="left: 10%; animation-delay: 0s;">🍃</div>
+    <div class="leaf" style="left: 30%; animation-delay: 3s;">🌿</div>
+    <div class="leaf" style="left: 50%; animation-delay: 6s;">🍃</div>
+    <div class="leaf" style="left: 70%; animation-delay: 2s;">🌿</div>
+    <div class="leaf" style="left: 90%; animation-delay: 4s;">🍃</div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo"><img src="logom.jpg"></div>
+            <div>
+                <h1>EcoJJTG-B</h1>
+                <p>Promovemos la Cultura de Paz con la Madre Tierra</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><button onclick="window.location.href='index.html'">🏠 Inicio</button></li>
+            <li><button onclick="window.location.href='index.html#areas'">📚 Áreas</button></li>
+            <li><button onclick="window.location.href='calculadoras.html'">🧮 Calculadoras</button></li>
+            <li><button class="active">🎮 Quiz</button></li>
+            <li><button onclick="window.location.href='reportes.html'">📝 Reportes</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2>🎮 Quiz Ecológicos</h2>
+                <p>Pon a prueba tus conocimientos sobre ecología, biodiversidad y sostenibilidad.</p>
+            </div>
+
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="iniciarQuiz('basico')">
+                    <h3>🌱 Nivel Básico</h3>
+                    <p>Conceptos fundamentales de ecología y cuidado ambiental</p>
+                    <p><strong>10 preguntas</strong></p>
+                </div>
+
+                <div class="quiz-option" onclick="iniciarQuiz('bolivia')">
+                    <h3>🇧🇴 Biodiversidad Boliviana</h3>
+                    <p>Flora, fauna y ecorregiones de Bolivia</p>
+                    <p><strong>8 preguntas</strong></p>
+                </div>
+
+                <div class="quiz-option" onclick="iniciarQuiz('avanzado')">
+                    <h3>🔬 Nivel Avanzado</h3>
+                    <p>Conceptos científicos y problemáticas ambientales complejas</p>
+                    <p><strong>12 preguntas</strong></p>
+                </div>
+            </div>
+
+            <!-- Quiz Básico -->
+            <div id="quiz-basico" class="quiz-content">
+                <h3>🌱 Quiz: Conceptos Básicos de Ecología</h3>
+                
+                <div class="question" id="pregunta-b1">
+                    <h3>1. ¿Qué es la biodiversidad?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b1', 'a')">A) La variedad de especies en un ecosistema</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b1', 'b')">B) Solo las plantas de un lugar</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b1', 'c')">C) El clima de una región</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b1', 'd')">D) La cantidad de agua disponible</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b2">
+                    <h3>2. ¿Cuál de estas es una fuente de energía renovable?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b2', 'a')">A) Carbón</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b2', 'b')">B) Petróleo</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b2', 'c')">C) Energía solar</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b2', 'd')">D) Gas natural</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b3">
+                    <h3>3. ¿Qué significa las 3R de la ecología?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b3', 'a')">A) Reducir, Reutilizar, Reciclar</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b3', 'b')">B) Repetir, Rehacer, Revisar</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b3', 'c')">C) Recoger, Reunir, Reorganizar</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b3', 'd')">D) Rechazar, Rebotar, Reír</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b4">
+                    <h3>4. ¿Qué es el calentamiento global?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b4', 'a')">A) Un aumento natural de la temperatura terrestre</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b4', 'b')">B) El aumento de la temperatura debido a actividades humanas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b4', 'c')">C) Solo cambios en el clima local</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b4', 'd')">D) Un fenómeno que no existe</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b5">
+                    <h3>5. ¿Cuál es el principal gas de efecto invernadero?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b5', 'a')">A) Oxígeno</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b5', 'b')">B) Nitrógeno</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b5', 'c')">C) Dióxido de carbono</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b5', 'd')">D) Helio</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b6">
+                    <h3>6. ¿Qué podemos hacer para ahorrar agua?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b6', 'a')">A) Dejar el grifo abierto al lavarnos los dientes</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b6', 'b')">B) Tomar duchas más largas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b6', 'c')">C) Reparar fugas y cerrar el grifo cuando no se usa</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b6', 'd')">D) Regar las plantas al mediodía</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b7">
+                    <h3>7. ¿Qué es compostaje?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b7', 'a')">A) Quemar basura</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b7', 'b')">B) Proceso de descomposición de materia orgánica</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b7', 'c')">C) Tirar basura al mar</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b7', 'd')">D) Comprar productos empaquetados</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b8">
+                    <h3>8. ¿Por qué son importantes las abejas?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b8', 'a')">A) Solo producen miel</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b8', 'b')">B) Polinizan las plantas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b8', 'c')">C) Son bonitas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b8', 'd')">D) No son importantes</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b9">
+                    <h3>9. ¿Qué es la deforestación?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b9', 'a')">A) Plantar más árboles</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b9', 'b')">B) La tala indiscriminada de bosques</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b9', 'c')">C) Cuidar los árboles</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b9', 'd')">D) Un tipo de fertilizante</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-b10">
+                    <h3>10. ¿Qué significa desarrollo sostenible?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b10', 'a')">A) Desarrollo que satisface las necesidades actuales sin comprometer las futuras</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b10', 'b')">B) Desarrollo rápido sin importar el medio ambiente</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b10', 'c')">C) Solo desarrollo económico</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'b10', 'd')">D) Desarrollo que usa todos los recursos disponibles</div>
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button onclick="finalizarQuiz('basico')">Finalizar Quiz</button>
+                </div>
+            </div>
+
+            <!-- Quiz Bolivia -->
+            <div id="quiz-bolivia" class="quiz-content">
+                <h3>🇧🇴 Quiz: Biodiversidad Boliviana</h3>
+                
+                <div class="question" id="pregunta-bo1">
+                    <h3>1. ¿Cuántas ecorregiones tiene Bolivia?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo1', 'a')">A) 5</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo1', 'b')">B) 11</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo1', 'c')">C) 15</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo1', 'd')">D) 20</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-bo2">
+                    <h3>2. ¿Cuál es el animal nacional de Bolivia?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo2', 'a')">A) Cóndor</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo2', 'b')">B) Llama</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo2', 'c')">C) Jaguar</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo2', 'd')">D) Vicuña</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-bo3">
+                    <h3>3. ¿Qué porcentaje del territorio boliviano está cubierto por bosques?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo3', 'a')">A) Aproximadamente 50%</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo3', 'b')">B) Menos del 10%</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo3', 'c')">C) Más del 80%</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo3', 'd')">D) Exactamente 25%</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-bo4">
+                    <h3>4. ¿Cuál es el parque nacional más grande de Bolivia?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo4', 'a')">A) Madidi</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo4', 'b')">B) Sajama</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo4', 'c')">C) Tunari</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo4', 'd')">D) Amboró</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-bo5">
+                    <h3>5. ¿Qué ley en Bolivia reconoce los derechos de la Madre Tierra?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo5', 'a')">A) Ley 071</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo5', 'b')">B) Ley 100</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo5', 'c')">C) Ley 2025</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo5', 'd')">D) Ley 300</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-bo6">
+                    <h3>6. ¿Cuál de estos es un lago importante de Bolivia?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo6', 'a')">A) Titicaca</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo6', 'b')">B) Michigan</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo6', 'c')">C) Victoria</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo6', 'd')">D) Baikal</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-bo7">
+                    <h3>7. ¿Qué ecorregión boliviana es conocida por sus sabanas húmedas?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo7', 'a')">A) Puna</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo7', 'b')">B) Chaco</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo7', 'c')">C) Yungas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo7', 'd')">D) Beni</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-bo8">
+                    <h3>8. ¿Qué animal en peligro de extinción habita en Bolivia?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo8', 'a')">A) Oso hormiguero gigante</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo8', 'b')">B) Panda gigante</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo8', 'c')">C) Tigre de Bengala</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'bo8', 'd')">D) Canguro</div>
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button onclick="finalizarQuiz('bolivia')">Finalizar Quiz</button>
+                </div>
+            </div>
+
+            <!-- Quiz Avanzado -->
+            <div id="quiz-avanzado" class="quiz-content">
+                <h3>🔬 Quiz: Ecología Avanzada</h3>
+                
+                <div class="question" id="pregunta-a1">
+                    <h3>1. ¿Qué es la huella ecológica?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a1', 'a')">A) Medida del impacto humano sobre el medio ambiente</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a1', 'b')">B) La marca que dejan los animales</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a1', 'c')">C) Un tipo de fertilizante</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a1', 'd')">D) La forma de las hojas</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a2">
+                    <h3>2. ¿Qué son los servicios ecosistémicos?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a2', 'a')">A) Beneficios que los humanos obtienen de los ecosistemas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a2', 'b')">B) Empresas que cuidan el ambiente</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a2', 'c')">C) Servicios de limpieza</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a2', 'd')">D) Trabajos relacionados con ecología</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a3">
+                    <h3>3. ¿Qué es la acidificación de los océanos?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a3', 'a')">A) Disminución del pH del agua de mar por absorción de CO2</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a3', 'b')">B) Contaminación por plásticos</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a3', 'c')">C) Aumento de la salinidad</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a3', 'd')">D) Calentamiento del agua</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a4">
+                    <h3>4. ¿Qué es el Protocolo de Kioto?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a4', 'a')">A) Acuerdo internacional para reducir emisiones de gases efecto invernadero</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a4', 'b')">B) Tratado sobre biodiversidad</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a4', 'c')">C) Acuerdo comercial</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a4', 'd')">D) Plan de desarrollo urbano</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a5">
+                    <h3>5. ¿Qué son los corredores biológicos?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a5', 'a')">A) Áreas que conectan hábitats fragmentados</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a5', 'b')">B) Túneles para animales</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a5', 'c')">C) Carreteras ecológicas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a5', 'd')">D) Rutas migratorias de aves</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a6">
+                    <h3>6. ¿Qué es la economía circular?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a6', 'a')">A) Sistema económico que elimina residuos y promueve la reutilización</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a6', 'b')">B) Economía basada en recursos naturales</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a6', 'c')">C) Comercio de productos ecológicos</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a6', 'd')">D) Economía que solo usa energías renovables</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a7">
+                    <h3>7. ¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a7', 'a')">A) 17 metas globales para 2030 establecidas por la ONU</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a7', 'b')">B) Objetivos económicos de cada país</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a7', 'c')">C) Metas ambientales solo para países desarrollados</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a7', 'd')">D) Planes de negocios sostenibles</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a8">
+                    <h3>8. ¿Qué es el sexto evento de extinción masiva?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a8', 'a')">A) La actual extinción acelerada causada por actividades humanas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a8', 'b')">B) Extinción de los dinosaurios</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a8', 'c')">C) Un evento futuro predicho</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a8', 'd')">D) Extinción de especies marinas solamente</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a9">
+                    <h3>9. ¿Qué son los sumideros de carbono?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a9', 'a')">A) Sistemas naturales que absorben más carbono del que emiten</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a9', 'b')">B) Lugares donde se almacena carbono fósil</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a9', 'c')">C) Industrias que emiten carbono</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a9', 'd')">D) Productos que contienen carbono</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a10">
+                    <h3>10. ¿Qué es la permacultura?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a10', 'a')">A) Sistema de diseño para crear asentamientos humanos sostenibles</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a10', 'b')">B) Tipo de agricultura industrial</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a10', 'c')">C) Cultura permanente sin cambios</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a10', 'd')">D) Método de cultivo hidropónico</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a11">
+                    <h3>11. ¿Qué son las ciudades sostenibles?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a11', 'a')">A) Ciudades que minimizan su impacto ambiental y mejoran calidad de vida</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a11', 'b')">B) Ciudades con muchos parques</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a11', 'c')">C) Ciudades pequeñas</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a11', 'd')">D) Ciudades sin industrias</div>
+                    </div>
+                </div>
+
+                <div class="question" id="pregunta-a12">
+                    <h3>12. ¿Qué es la justicia ambiental?</h3>
+                    <div class="options">
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a12', 'a')">A) Distribución equitativa de beneficios y cargas ambientales</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a12', 'b')">B) Leyes sobre medio ambiente</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a12', 'c')">C) Sanciones por daños ambientales</div>
+                        <div class="option" onclick="seleccionarRespuesta(this, 'a12', 'd')">D) Protección de áreas naturales</div>
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button onclick="finalizarQuiz('avanzado')">Finalizar Quiz</button>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div id="quiz-resultado" class="quiz-result" style="display: none;">
+                <h3>🎉 Resultados del Quiz</h3>
+                <p id="puntaje-final"></p>
+                <p id="mensaje-resultado"></p>
+                <button onclick="reiniciarQuiz()">Intentar Otro Quiz</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 EcoJJTG-B - Unidad Educativa "Juan José Torrez Gonzales B"</p>
+        <p>5° de Secundaria - Informática</p>
+    </footer>
+
+    <script>
+        let quizActual = '';
+        let respuestas = {};
+        const respuestasCorrectas = {
+            'basico': {
+                'b1': 'a', 'b2': 'c', 'b3': 'a', 'b4': 'b', 'b5': 'c',
+                'b6': 'c', 'b7': 'b', 'b8': 'b', 'b9': 'b', 'b10': 'a'
+            },
+            'bolivia': {
+                'bo1': 'b', 'bo2': 'a', 'bo3': 'a', 'bo4': 'a', 'bo5': 'a',
+                'bo6': 'a', 'bo7': 'd', 'bo8': 'a'
+            },
+            'avanzado': {
+                'a1': 'a', 'a2': 'a', 'a3': 'a', 'a4': 'a', 'a5': 'a',
+                'a6': 'a', 'a7': 'a', 'a8': 'a', 'a9': 'a', 'a10': 'a',
+                'a11': 'a', 'a12': 'a'
+            }
+        };
+
+        function iniciarQuiz(tipo) {
+            quizActual = tipo;
+            respuestas = {};
+            
+            // Ocultar opciones y mostrar quiz seleccionado
+            document.querySelector('.quiz-options').style.display = 'none';
+            document.getElementById('quiz-' + tipo).style.display = 'block';
+            document.getElementById('quiz-resultado').style.display = 'none';
+            
+            // Resetear selecciones
+            const opciones = document.querySelectorAll('.option');
+            opciones.forEach(opcion => {
+                opcion.classList.remove('selected');
+            });
+        }
+
+        function seleccionarRespuesta(elemento, pregunta, respuesta) {
+            // Quitar selección anterior en esta pregunta
+            const opciones = elemento.parentElement.querySelectorAll('.option');
+            opciones.forEach(opcion => {
+                opcion.classList.remove('selected');
+            });
+            
+            // Seleccionar nueva opción
+            elemento.classList.add('selected');
+            respuestas[pregunta] = respuesta;
+        }
+
+        function finalizarQuiz(tipo) {
+            const correctas = respuestasCorrectas[tipo];
+            let puntaje = 0;
+            const totalPreguntas = Object.keys(correctas).length;
+            
+            // Calcular puntaje
+            for (const pregunta in respuestas) {
+                if (respuestas[pregunta] === correctas[pregunta]) {
+                    puntaje++;
+                }
+            }
+            
+            // Mostrar resultados
+            const porcentaje = (puntaje / totalPreguntas) * 100;
+            document.getElementById('puntaje-final').textContent = 
+                `Obtuviste ${puntaje} de ${totalPreguntas} respuestas correctas (${porcentaje.toFixed(1)}%)`;
+            
+            let mensaje = '';
+            if (porcentaje >= 90) {
+                mensaje = '🎉 ¡Excelente! Eres un experto en ecología.';
+            } else if (porcentaje >= 70) {
+                mensaje = '👍 ¡Muy bien! Tienes buenos conocimientos ecológicos.';
+            } else if (porcentaje >= 50) {
+                mensaje = '💡 Buen intento. Sigue aprendiendo sobre cuidado ambiental.';
+            } else {
+                mensaje = '🌱 Sigue practicando. Cada día puedes aprender más sobre nuestra Madre Tierra.';
+            }
+            
+            document.getElementById('mensaje-resultado').textContent = mensaje;
+            
+            // Ocultar quiz y mostrar resultados
+            document.getElementById('quiz-' + tipo).style.display = 'none';
+            document.getElementById('quiz-resultado').style.display = 'block';
+        }
+
+        function reiniciarQuiz() {
+            // Volver a mostrar opciones de quiz
+            document.querySelector('.quiz-options').style.display = 'grid';
+            document.getElementById('quiz-resultado').style.display = 'none';
+            
+            // Ocultar todos los quizzes
+            const quizzes = document.querySelectorAll('.quiz-content');
+            quizzes.forEach(quiz => {
+                quiz.style.display = 'none';
+            });
+        }
+    </script>
+</body>
+</html>

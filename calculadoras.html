@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadoras Ambientales - EcoJJTG-B</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Decorative leaves -->
+    <div class="leaf" style="left: 10%; animation-delay: 0s;">🍃</div>
+    <div class="leaf" style="left: 30%; animation-delay: 3s;">🌿</div>
+    <div class="leaf" style="left: 50%; animation-delay: 6s;">🍃</div>
+    <div class="leaf" style="left: 70%; animation-delay: 2s;">🌿</div>
+    <div class="leaf" style="left: 90%; animation-delay: 4s;">🍃</div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo"><img src="logom.jpg"></div>
+            <div>
+                <h1>EcoJJTG-B</h1>
+                <p>Promovemos la Cultura de Paz con la Madre Tierra</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><button onclick="window.location.href='index.html'">🏠 Inicio</button></li>
+            <li><button onclick="window.location.href='index.html#areas'">📚 Áreas</button></li>
+            <li><button class="active">🧮 Calculadoras</button></li>
+            <li><button onclick="window.location.href='quiz.html'">🎮 Quiz</button></li>
+            <li><button onclick="window.location.href='reportes.html'">📝 Reportes</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="area-content">
+            <h2>🧮 Calculadoras Ambientales</h2>
+            <p>Calcula tu impacto ambiental y descubre cómo puedes contribuir al cuidado de la Madre Tierra.</p>
+            
+            <div class="calculator-container">
+                <!-- Calculadora de Huella Hídrica -->
+                <div class="calculator">
+                    <h3>💧 Calculadora de Huella Hídrica</h3>
+                    <p>Calcula cuánta agua consumes en tus actividades diarias.</p>
+                    
+                    <label for="duchas">Duchas por semana:</label>
+                    <input type="number" id="duchas" min="0" value="7">
+                    
+                    <label for="tiempoDucha">Minutos por ducha:</label>
+                    <input type="number" id="tiempoDucha" min="0" value="10">
+                    
+                    <label for="lavadosRopa">Lavados de ropa por semana:</label>
+                    <input type="number" id="lavadosRopa" min="0" value="3">
+                    
+                    <label for="lavavajillas">Usos de lavavajillas por semana:</label>
+                    <input type="number" id="lavavajillas" min="0" value="5">
+                    
+                    <label for="riego">Horas de riego de plantas por semana:</label>
+                    <input type="number" id="riego" min="0" value="2">
+                    
+                    <button onclick="calcularHuellaHidrica()">Calcular Huella Hídrica</button>
+                    
+                    <div id="resultadoHidrico" class="result" style="display: none;">
+                        <h4>Tu Huella Hídrica Semanal</h4>
+                        <p id="totalAgua"></p>
+                        <p id="consejosAgua"></p>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Ahorro Energético -->
+                <div class="calculator">
+                    <h3>⚡ Calculadora de Ahorro Energético</h3>
+                    <p>Descubre cuánta energía consumes y cómo ahorrar.</p>
+                    
+                    <label for="focos">Número de focos en casa:</label>
+                    <input type="number" id="focos" min="0" value="10">
+                    
+                    <label for="horasLuz">Horas de uso diario:</label>
+                    <input type="number" id="horasLuz" min="0" value="6">
+                    
+                    <label for="tipoFoco">Tipo de foco:</label>
+                    <select id="tipoFoco">
+                        <option value="incandescente">Incandescente (60W)</option>
+                        <option value="ahorrador">Ahorrador (15W)</option>
+                        <option value="led">LED (10W)</option>
+                    </select>
+                    
+                    <label for="electrodomesticos">Electrodomésticos principales:</label>
+                    <input type="number" id="electrodomesticos" min="0" value="5">
+                    
+                    <label for="horasElectro">Horas de uso diario:</label>
+                    <input type="number" id="horasElectro" min="0" value="4">
+                    
+                    <button onclick="calcularAhorroEnergetico()">Calcular Consumo</button>
+                    
+                    <div id="resultadoEnergetico" class="result" style="display: none;">
+                        <h4>Tu Consumo Energético Mensual</h4>
+                        <p id="consumoTotal"></p>
+                        <p id="ahorroPotencial"></p>
+                        <p id="consejosEnergia"></p>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Reciclaje -->
+                <div class="calculator">
+                    <h3>♻️ Calculadora de Reciclaje</h3>
+                    <p>Descubre cuánto puedes reducir tu basura mediante el reciclaje.</p>
+                    
+                    <label for="botellas">Botellas plásticas por semana:</label>
+                    <input type="number" id="botellas" min="0" value="5">
+                    
+                    <label for="latas">Latas por semana:</label>
+                    <input type="number" id="latas" min="0" value="3">
+                    
+                    <label for="papel">Kg de papel por semana:</label>
+                    <input type="number" id="papel" min="0" value="2">
+                    
+                    <label for="vidrio">Botellas de vidrio por semana:</label>
+                    <input type="number" id="vidrio" min="0" value="2">
+                    
+                    <label for="organicos">Kg de residuos orgánicos por semana:</label>
+                    <input type="number" id="organicos" min="0" value="3">
+                    
+                    <button onclick="calcularReciclaje()">Calcular Impacto</button>
+                    
+                    <div id="resultadoReciclaje" class="result" style="display: none;">
+                        <h4>Tu Impacto Ambiental</h4>
+                        <p id="reduccionBasura"></p>
+                        <p id="ahorroRecursos"></p>
+                        <p id="consejosReciclaje"></p>
+                    </div>
+                </div>
+          </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 EcoJJTG-B - Unidad Educativa "Juan José Torrez Gonzales B"</p>
+        <p>5° de Secundaria - Informática</p>
+    </footer>
+
+    <script>
+        // Calculadora de Huella Hídrica
+        function calcularHuellaHidrica() {
+            const duchas = parseInt(document.getElementById('duchas').value) || 0;
+            const tiempoDucha = parseInt(document.getElementById('tiempoDucha').value) || 0;
+            const lavadosRopa = parseInt(document.getElementById('lavadosRopa').value) || 0;
+            const lavavajillas = parseInt(document.getElementById('lavavajillas').value) || 0;
+            const riego = parseInt(document.getElementById('riego').value) || 0;
+            
+            // Factores de consumo (litros)
+            const consumoDucha = 10 * tiempoDucha; // 10 litros por minuto
+            const consumoLavado = 100; // 100 litros por lavado
+            const consumoLavavajillas = 15; // 15 litros por uso
+            const consumoRiego = 20 * riego; // 20 litros por hora
+            
+            const totalAgua = (duchas * consumoDucha) + (lavadosRopa * consumoLavado) + 
+                             (lavavajillas * consumoLavavajillas) + consumoRiego;
+            
+            const resultadoDiv = document.getElementById('resultadoHidrico');
+            document.getElementById('totalAgua').textContent = 
+                `Consumes aproximadamente ${totalAgua.toLocaleString()} litros de agua por semana.`;
+            
+            let consejos = "";
+            if (totalAgua > 2000) {
+                consejos = "💡 Consejos: Reduce el tiempo de ducha, reutiliza agua para riego y usa lavadoras con carga completa.";
+            } else if (totalAgua > 1000) {
+                consejos = "💡 Buen trabajo! Puedes mejorar cerrando el grifo al lavarte los dientes y arreglando fugas.";
+            } else {
+                consejos = "🎉 Excelente! Tu consumo de agua es responsable. Sigue así!";
+            }
+            
+            document.getElementById('consejosAgua').textContent = consejos;
+            resultadoDiv.style.display = 'block';
+        }
+
+        // Calculadora de Ahorro Energético
+        function calcularAhorroEnergetico() {
+            const focos = parseInt(document.getElementById('focos').value) || 0;
+            const horasLuz = parseInt(document.getElementById('horasLuz').value) || 0;
+            const tipoFoco = document.getElementById('tipoFoco').value;
+            const electrodomesticos = parseInt(document.getElementById('electrodomesticos').value) || 0;
+            const horasElectro = parseInt(document.getElementById('horasElectro').value) || 0;
+            
+            // Consumo por tipo de foco (vatios)
+            let consumoFoco = 0;
+            switch(tipoFoco) {
+                case 'incandescente': consumoFoco = 60; break;
+                case 'ahorrador': consumoFoco = 15; break;
+                case 'led': consumoFoco = 10; break;
+            }
+            
+            // Consumo mensual en kWh
+            const consumoIluminacion = (focos * consumoFoco * horasLuz * 30) / 1000;
+            const consumoElectro = (electrodomesticos * 500 * horasElectro * 30) / 1000; // 500W promedio por electrodoméstico
+            const consumoTotal = consumoIluminacion + consumoElectro;
+            
+            const resultadoDiv = document.getElementById('resultadoEnergetico');
+            document.getElementById('consumoTotal').textContent = 
+                `Tu consumo mensual es de aproximadamente ${consumoTotal.toFixed(2)} kWh.`;
+            
+            // Calcular ahorro potencial con LED
+            const consumoLED = (focos * 10 * horasLuz * 30) / 1000;
+            const ahorroPotencial = consumoIluminacion - consumoLED;
+            
+            document.getElementById('ahorroPotencial').textContent = 
+                `Podrías ahorrar ${ahorroPotencial.toFixed(2)} kWh mensuales cambiando a focos LED.`;
+            
+            let consejos = "";
+            if (consumoTotal > 300) {
+                consejos = "💡 Consejos: Apaga luces innecesarias, usa electrodomésticos eficientes y aprovecha la luz natural.";
+            } else if (consumoTotal > 150) {
+                consejos = "💡 Buen consumo! Considera usar temporizadores y desconectar aparatos en standby.";
+            } else {
+                consejos = "🎉 Excelente! Tu consumo energético es muy eficiente. Continúa con estas buenas prácticas!";
+            }
+            
+            document.getElementById('consejosEnergia').textContent = consejos;
+            resultadoDiv.style.display = 'block';
+        }
+
+        // Calculadora de Reciclaje
+        function calcularReciclaje() {
+            const botellas = parseInt(document.getElementById('botellas').value) || 0;
+            const latas = parseInt(document.getElementById('latas').value) || 0;
+            const papel = parseInt(document.getElementById('papel').value) || 0;
+            const vidrio = parseInt(document.getElementById('vidrio').value) || 0;
+            const organicos = parseInt(document.getElementById('organicos').value) || 0;
+            
+            // Impacto ambiental evitado (kg CO2 equivalente)
+            const ahorroBotellas = botellas * 0.1; // 0.1 kg CO2 por botella
+            const ahorroLatas = latas * 0.15; // 0.15 kg CO2 por lata
+            const ahorroPapel = papel * 1.5; // 1.5 kg CO2 por kg de papel
+            const ahorroVidrio = vidrio * 0.3; // 0.3 kg CO2 por botella de vidrio
+            const ahorroOrganicos = organicos * 0.5; // 0.5 kg CO2 por kg de orgánicos compostados
+            
+            const totalAhorro = ahorroBotellas + ahorroLatas + ahorroPapel + ahorroVidrio + ahorroOrganicos;
+            const reduccionBasura = (botellas + latas + vidrio + papel) * 0.8; // 80% reducción estimada
+            
+            const resultadoDiv = document.getElementById('resultadoReciclaje');
+            document.getElementById('reduccionBasura').textContent = 
+                `Reduces aproximadamente ${reduccionBasura.toFixed(1)} kg de basura por semana mediante reciclaje.`;
+            
+            document.getElementById('ahorroRecursos').textContent = 
+                `Evitas la emisión de ${totalAhorro.toFixed(2)} kg de CO2 equivalente semanalmente.`;
+            
+            let consejos = "";
+            if (totalAhorro > 5) {
+                consejos = "🎉 Excelente trabajo! Tu esfuerzo de reciclaje tiene un impacto significativo. Sigue así!";
+            } else if (totalAhorro > 2) {
+                consejos = "💡 Buen comienzo! Puedes mejorar separando mejor los residuos y compostando orgánicos.";
+            } else {
+                consejos = "💡 Consejos: Separa plásticos, papel, vidrio y metales. Composta residuos orgánicos para reducir más.";
+            }
+            
+            document.getElementById('consejosReciclaje').textContent = consejos;
+            resultadoDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
